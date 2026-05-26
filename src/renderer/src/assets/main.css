@@ -1,0 +1,240 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  background: var(--surface);
+  color: var(--fg);
+  /* Prevent global scroll; let app panes manage their own scroll */
+  overflow: hidden;
+}
+
+:root {
+  --surface: #121213; /* window background */
+  --surface2: #171819; /* cards, panels */
+  --border: #2a2c2f; /* strokes */
+  --muted: #a1a1aa; /* secondary text */
+  --fg: #e6e6e6; /* foreground */
+  --accent: #2563eb; /* primary */
+  --accent-hover: #1d4ed8; /* primary hover */
+  --ring: #3b82f6; /* focus ring */
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 8px 20px rgba(0, 0, 0, 0.35);
+  --control-bg: #101114; /* inputs/selects */
+  --surface-hover: #1b1c1f; /* hover bg */
+  --surface-subtle: #1b1c1f; /* subtle button bg */
+}
+
+/* Controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+  min-height: 36px;
+  line-height: 1;
+}
+.btn:hover {
+  background: var(--surface-hover);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+.btn.primary:hover {
+  background: var(--accent-hover);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+.btn.ghost:hover {
+  background: var(--surface-hover);
+}
+.btn.subtle {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  min-height: 36px;
+  border-radius: 8px;
+  background: var(--control-bg);
+  border: 1px solid var(--border);
+  outline: none;
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+.input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+}
+.select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--control-bg);
+  border: 1px solid var(--border);
+  outline: none;
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+
+/* Responsive compaction for tight widths */
+@media (max-width: 1200px) {
+  .btn .btn-label {
+    display: none;
+  }
+  .btn {
+    padding: 0.4rem 0.55rem;
+  }
+  .select,
+  .input {
+    padding: 0.4rem 0.55rem;
+  }
+}
+
+/* Surfaces */
+.card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* Tabs */
+.tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #d4d4d8;
+  border: 1px solid transparent;
+}
+.tab:hover {
+  background: var(--surface-hover);
+}
+.tab-active {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+
+/* Toolbar helpers */
+.toolbar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.muted {
+  color: var(--muted);
+}
+
+/* Theme overrides (top-level) */
+:root.theme-dark {
+  color-scheme: dark;
+  --surface: #0b0b0c;
+  --surface2: #171819;
+  --border: #2a2c2f;
+  --muted: #a1a1aa;
+  --fg: #e6e6e6;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --ring: #3b82f6;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 8px 20px rgba(0, 0, 0, 0.35);
+  --control-bg: #101114;
+  --surface-hover: #1b1c1f;
+  --surface-subtle: #1b1c1f;
+  background: var(--surface);
+  color: #e6e6e6;
+}
+
+:root.theme-light {
+  color-scheme: light;
+  --surface: #f6f6f8;
+  --surface2: #ffffff;
+  --border: #e4e4e7;
+  --muted: #52525b;
+  --fg: #0f172a;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --ring: #3b82f6;
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.08);
+  --control-bg: #ffffff;
+  --surface-hover: #f3f4f6; /* neutral hover */
+  --surface-subtle: #f3f4f6;
+  background: var(--surface);
+  color: var(--fg);
+}
+
+/* Compact density helpers (top-level so they apply) */
+.compact .input {
+  padding-top: 0.25rem;
+  min-height: 32px;
+  padding-bottom: 0.25rem;
+}
+.compact .btn {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+/* Density presets via root class */
+.density-comfy .input {
+  padding: 0.65rem 0.85rem;
+  min-height: 40px;
+}
+.density-comfy .btn {
+  padding: 0.6rem 0.9rem;
+  min-height: 40px;
+}
+.density-cozy .input {
+  padding: 0.5rem 0.75rem;
+  min-height: 36px;
+}
+.density-cozy .btn {
+  padding: 0.5rem 0.75rem;
+  min-height: 36px;
+}
+.density-compact .input {
+  padding: 0.35rem 0.6rem;
+  min-height: 30px;
+}
+.density-compact .btn {
+  padding: 0.35rem 0.6rem;
+  min-height: 30px;
+}
+@media (max-width: 1024px) {
+  .btn .btn-label {
+    display: none;
+  }
+}
+.btn img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
